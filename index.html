@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal time logger</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Personal time logger</h1>
+    <nav aria-label="Pages">
+      <a href="#entry">Time entry</a>
+      <a href="#summary">Weekly summary</a>
+      <a href="#settings">Manage lists</a>
+    </nav>
+  </header>
+  <main>
+    <p id="message" role="status" aria-live="polite"></p>
+    <section id="entry">
+      <h2>Time entry</h2>
+      <p>Add users, projects and activities in <a href="#settings">Manage lists</a> first.</p>
+      <form id="entry-form">
+        <label>User <select name="user_id" required></select></label>
+        <label>Date <input name="date" type="date" required></label>
+        <label>Day of week <select name="day_of_week" required></select></label>
+        <label>Start time <input name="start_time" type="time" required></label>
+        <label>End time <input name="end_time" type="time" required></label>
+        <label>Time taken <output id="duration">—</output></label>
+        <label>Project <select name="project_id" required></select></label>
+        <label>Project type <output id="project-category">—</output></label>
+        <label>Activity <select name="activity_id" required></select></label>
+        <label class="wide">Notes <textarea name="notes" maxlength="5000" rows="3"></textarea></label>
+        <div class="wide"><button type="submit">Save entry</button></div>
+      </form>
+      <h3>Time entries</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Date</th><th>Day</th><th>User</th><th>Start</th><th>End</th><th>Time</th><th>Project</th><th>Type</th><th>Activity</th><th>Notes</th></tr></thead>
+          <tbody id="entries"></tbody>
+        </table>
+      </div>
+    </section>
+    <section id="summary">
+      <h2>Weekly summary</h2>
+      <form id="summary-form">
+        <label>Any date in the week <input name="week" type="date" required></label>
+        <label>User <select name="user_id"></select></label>
+        <div><button type="submit">Show week</button></div>
+      </form>
+      <p id="week-range"></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Date</th><th>Day</th><th>Project</th><th>Type</th><th>Activity</th><th>Total time</th></tr></thead>
+          <tbody id="summary-rows"></tbody>
+        </table>
+      </div>
+      <p id="week-total"></p>
+    </section>
+    <section id="settings">
+      <h2>Manage lists</h2>
+      <div class="lookup-grid">
+        <div>
+          <h3>Users</h3>
+          <form class="lookup-form" data-kind="users">
+            <label>User name <input name="name" maxlength="120" required></label>
+            <button type="submit">Add user</button>
+          </form>
+          <ul id="users-list"></ul>
+        </div>
+        <div>
+          <h3>Projects</h3>
+          <form class="lookup-form" data-kind="projects">
+            <label>Project name <input name="name" maxlength="120" required></label>
+            <label>Project type <select name="category"><option>Capex</option><option>Opex</option></select></label>
+            <button type="submit">Add project</button>
+          </form>
+          <ul id="projects-list"></ul>
+        </div>
+        <div>
+          <h3>Activities</h3>
+          <form class="lookup-form" data-kind="activities">
+            <label>Activity name <input name="name" maxlength="120" required></label>
+            <button type="submit">Add activity</button>
+          </form>
+          <ul id="activities-list"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
